@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.template
+env.production.template
+
+# Logs
+*.log
+
+# System
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Project specific
+input/
+output/

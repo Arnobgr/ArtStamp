@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode - Art Nouveau (Nature, Organic, Soft) */
+    --background: 60 20% 97%; /* #FAF9F0 Cream/Parchment */
+    --foreground: 140 30% 15%; /* Deep Forest Green/Charcoal */
+    
+    --card: 60 20% 98%;
+    --card-foreground: 140 30% 15%;
+    
+    --popover: 60 20% 98%;
+    --popover-foreground: 140 30% 15%;
+    
+    --primary: 140 25% 45%; /* #558B6E Sage Green */
+    --primary-foreground: 60 20% 98%;
+    
+    --secondary: 25 30% 85%; /* #EAD8CC Soft Dusty Pink/Peach */
+    --secondary-foreground: 140 30% 15%;
+    
+    --muted: 60 10% 90%;
+    --muted-foreground: 140 10% 45%;
+    
+    --accent: 40 40% 75%; /* #D4C495 Antique Gold/Wheat */
+    --accent-foreground: 140 30% 15%;
+    
+    --destructive: 0 60% 60%; /* Softer Red */
+    --destructive-foreground: 60 20% 98%;
+    
+    --border: 140 15% 85%;
+    --input: 140 15% 85%;
+    --ring: 140 25% 45%;
+    
+    --radius: 0.75rem; /* Softer, more organic corners */
+  }
+
+  .dark {
+    /* Dark Mode - Midnight Garden */
+    --background: 145 20% 10%; /* Deep Mossy Black */
+    --foreground: 60 20% 90%;
+    
+    --card: 145 20% 12%;
+    --card-foreground: 60 20% 90%;
+    
+    --popover: 145 20% 12%;
+    --popover-foreground: 60 20% 90%;
+    
+    --primary: 140 30% 55%; /* Lighter Sage */
+    --primary-foreground: 145 20% 10%;
+    
+    --secondary: 25 20% 25%;
+    --secondary-foreground: 60 20% 90%;
+    
+    --muted: 145 20% 20%;
+    --muted-foreground: 140 10% 65%;
+    
+    --accent: 40 30% 30%;
+    --accent-foreground: 60 20% 90%;
+    
+    --destructive: 0 50% 50%;
+    --destructive-foreground: 60 20% 90%;
+    
+    --border: 145 20% 20%;
+    --input: 145 20% 20%;
+    --ring: 140 30% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Subtle organic texture */
+    background-image: 
+        radial-gradient(circle at 50% 0%, hsla(140, 25%, 45%, 0.03) 0%, transparent 60%);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide font-normal;
+  }
+}
+
+@layer utilities {
+    .text-balance {
+      text-wrap: balance;
+    }
+    .art-nouveau-border {
+        @apply border border-primary/20 bg-background/50 backdrop-blur-sm rounded-xl shadow-sm;
+    }
+    /* Custom scrollbar for webkit */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        @apply bg-primary/20 rounded-full;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-primary/40;
+    }
+}

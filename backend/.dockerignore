@@ -1,0 +1,10 @@
+__pycache__
+venv
+.env
+.env.local
+.env.production
+.git
+.DS_Store
+*.pyc
+*.pyo
+
