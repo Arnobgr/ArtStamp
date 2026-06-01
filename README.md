@@ -27,6 +27,42 @@ AI art creators often lack traditional "proof of creation" files (like .psd laye
 -   **Backend:** Python (FastAPI), Pillow (Image Processing), OpenTimestamps Client. Hosted on a VPS (Hetzner).
 -   **Infrastructure:** Docker & Nginx.
 
+```mermaid
+flowchart TB
+    subgraph Users["👤 Users"]
+        Browser["Web Browser"]
+    end
+
+    subgraph Cloudflare["☁️ Cloudflare Pages"]
+        Frontend["Frontend SPA<br/>━━━━━━━━━━<br/>React + TypeScript<br/>Vite + Tailwind<br/>ShadCN UI"]
+    end
+
+    subgraph Hetzner["🖥️ Hetzner VPS"]
+        subgraph Docker["Docker Container"]
+            Backend["FastAPI Backend<br/>━━━━━━━━━━<br/>Python 3.10+<br/>Pillow<br/>OpenTimestamps Client<br/>SlowAPI (rate limiting)"]
+        end
+    end
+
+    subgraph External["🌐 External Services"]
+        OTS["OpenTimestamps<br/>Calendar Server<br/>━━━━━━━━━━<br/>a.pool.opentimestamps.org"]
+        Vision["Google Cloud<br/>Vision API<br/>━━━━━━━━━━<br/>Web Detection<br/>(optional)"]
+        Bitcoin["Bitcoin<br/>Blockchain<br/>━━━━━━━━━━<br/>Immutable anchor"]
+    end
+
+    Browser <-->|"HTTPS"| Frontend
+    Frontend <-->|"REST API<br/>CORS enabled"| Backend
+    Backend -->|"Submit hash"| OTS
+    Backend -.->|"Reverse image<br/>search (optional)"| Vision
+    OTS -->|"Anchor timestamp"| Bitcoin
+
+    style Frontend fill:#61dafb,color:#000
+    style Backend fill:#009688,color:#fff
+    style OTS fill:#f7931a,color:#000
+    style Bitcoin fill:#f7931a,color:#000
+    style Vision fill:#4285f4,color:#fff
+
+```
+
 ## Getting Started
 
 ### Prerequisites
